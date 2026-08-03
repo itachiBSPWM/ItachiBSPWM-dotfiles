@@ -1,0 +1,76 @@
+* {
+    bg:       #0a0a0aee;
+    bg-alt:   #141414ee;
+    fg:       #d8d8d8;
+    fg-dim:   #808080;
+    red:      #ff2e1f77;
+    red-dim:  #ff2e1f88;
+
+    background-color: transparent;
+    text-color:        @fg;
+    font: "JetBrainsMono Nerd Font 11";
+}
+
+window {
+    background-color: @bg;
+    border:           2px;
+    border-color:     @red;
+    border-radius:    4px;
+    width:            480px;
+    location:         center;
+    padding:          0px;
+}
+
+mainbox {
+    background-color: transparent;
+    padding: 10px;
+    children: [ "inputbar", "listview" ];
+}
+
+inputbar {
+    background-color: @bg-alt;
+    text-color:        @fg;
+    padding:            8px 10px;
+    border-radius:      3px;
+    border:             1px;
+    border-color:       @red-dim;
+    children: [ "prompt", "entry" ];
+}
+
+prompt {
+    text-color: @red;
+    padding: 0px 8px 0px 0px;
+}
+
+entry {
+    placeholder: "Buscar...";
+    placeholder-color: @fg-dim;
+    text-color: @fg;
+}
+
+listview {
+    background-color: transparent;
+    padding:           10px 0px 0px 0px;
+    lines:             8;
+    spacing:           2px;
+    scrollbar:         false;
+    fixed-height:      false;
+}
+
+element {
+    background-color: transparent;
+    text-color:        @fg-dim;
+    padding:            6px 10px;
+    border-radius:      3px;
+}
+
+element selected {
+    background-color: @red-dim;
+    text-color:        #ffffff;
+}
+
+element-text {
+    background-color: transparent;
+    text-color:        inherit;
+    vertical-align:    0.5;
+}

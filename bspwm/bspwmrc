@@ -1,0 +1,43 @@
+#! /bin/sh
+
+#Los "xset" los uso para que no cierre session por inactividad(solucion a la hora de usar bspwm), comenta si quieres cambiar el comportamiento de la pantalla
+xset s off
+xset dpms 0 0 0
+xset s noblank
+
+pgrep -x sxhkd > /dev/null || sxhkd &
+pgrep -x xfsettingsd > /dev/null || xfsettingsd &
+killall dunst 2>/dev/null
+dunst &
+
+#cantidad de entornos virtuales y quieres quitar borra o si quieres agregar usa numeros romano
+bspc monitor -d I II III IV V VI VII VIII
+
+#configuracion de ventanas
+bspc config border_width         2
+bspc config window_gap           5
+
+bspc config split_ratio          0.50
+bspc config borderless_monocle   true
+bspc config gapless_monocle      true
+
+#colo del preselector
+bspc config presel_feedback_color "#595E78"
+
+#reglas de donde se van abrir las app 
+#bspc rule -a Gimp desktop='^8' state=floating follow=on
+#bspc rule -a Chromium desktop='^2'
+#bspc rule -a mplayer2 state=floating
+#bspc rule -a Kupfer.py focus=on
+#bspc rule -a Screenkey manage=off
+
+#si quieres cambiar el fondo de pantalla escribe la ruta y el nombre de la imagen
+feh --bg-fill "$HOME/.config/bspwm/wallpaper"
+~/.config/polybar/launch.sh &
+
+xsetroot -cursor_name left_ptr &
+
+
+#picom es para bordes transparente
+#picom --backend xrender --daemon &
+
